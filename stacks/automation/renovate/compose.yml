@@ -11,6 +11,8 @@ services:
       - GIT_SSL_NO_VERIFY=true
       - LOG_LEVEL=info
       - GITHUB_COM_TOKEN=${GITHUB_COM_TOKEN}
+      - NODE_OPTIONS=--max-old-space-size=2048
+      - RENOVATE_FETCH_RELEASE_NOTES=off
     networks:
       - traefik
       - forgejo-internal
@@ -19,8 +21,8 @@ services:
     deploy:
       resources:
         limits:
-          memory: 512m
-          cpus: "1.0"
+          memory: 3g
+          cpus: "2.0"
         reservations:
           memory: 128m
 networks:
