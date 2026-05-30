@@ -1,6 +1,6 @@
 services:
   couchdb:
-    image: couchdb:3.5.1 # renovate: datasource=docker
+    image: couchdb:3.5.2 # renovate: datasource=docker
     container_name: obsidian-db
     restart: unless-stopped
     environment:
